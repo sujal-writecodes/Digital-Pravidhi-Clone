@@ -33,13 +33,11 @@ export const PortfolioSection = () => {
 
   return (
     <section className="py-16 px-6 bg-white" id="portfolio">
-      {/* Title */}
       <div className="text-center mb-12">
         <h2 className="text-3xl font-bold">Portfolio</h2>
         <div className="w-16 h-1 bg-[#4292CF] mx-auto mt-1 "></div>
       </div>
 
-      {/* Category Filter */}
       <div className="flex justify-center space-x-6 mb-10">
         {categories.map((category) => (
           <button
@@ -56,7 +54,6 @@ export const PortfolioSection = () => {
         ))}
       </div>
 
-      {/* 3x3 Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {filteredItems.map((item) => (
           <div

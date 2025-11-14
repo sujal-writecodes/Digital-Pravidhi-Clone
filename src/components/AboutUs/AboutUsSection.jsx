@@ -38,7 +38,6 @@ export const AboutUsSection = ({ onNavigateToServices }) => {
 
   return (
     <section className="py-16 px-4">
-      {/* Title */}
       <div className="text-center mb-12">
         <h2 className="text-3xl font-bold">About Us</h2>
         <div className="w-16 h-1 bg-[#4292CF] mx-auto mt-1 "></div>
@@ -64,7 +63,6 @@ export const AboutUsSection = ({ onNavigateToServices }) => {
         </p>
       </div>
 
-      {/* Cards */}
       <div className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
         {cards.map((card, idx) => (
           <div

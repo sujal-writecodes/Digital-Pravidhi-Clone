@@ -2,8 +2,8 @@ import React from "react";
 import { Mail, Phone } from "lucide-react";
 
 export const TopBar = ({ email, phone, socialLinks }) => (
-  <div className="bg-[#008EDB] text-white py-2 px-59">
-    <div className="mx-auto flex justify-between items-center text-sm">
+  <div className="bg-[#008EDB] text-white py-2 px-4 hidden md:block">
+    <div className="max-w-7xl mx-auto flex justify-between items-center text-sm">
       <div className="flex gap-6">
         <a
           href={`mailto:${email}`}

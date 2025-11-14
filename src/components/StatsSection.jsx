@@ -39,7 +39,6 @@ export const StatsSection = () => {
     const animate = (currentTime) => {
       if (!startTime) startTime = currentTime;
       const progress = Math.min((currentTime - startTime) / duration, 1);
-
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
 
       setCounters((prevCounters) =>
@@ -64,14 +63,12 @@ export const StatsSection = () => {
       className="relative bg-cover bg-center bg-fixed py-20"
       style={{ backgroundImage: `url(${buildings})` }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-white/90"></div>
 
       <div className="max-w-7xl mx-auto relative px-4 mt-15">
-        {/* Quote Card */}
-        <div className="absolute -top-42 left-1/5 transform -translate-x-1/2 z-20">
+        <div className="hidden lg:block absolute -top-42 left-1/6 transform -translate-x-1/2 z-20">
           <div
-            className="bg-white/90 rounded-2xl p-8 w-96 relative"
+            className="bg-white/90 rounded-2xl p-8 w-80 md:w-96 relative"
             style={{
               boxShadow: "inset 0 4px 15px rgba(0,0,0,0.3)",
             }}
@@ -89,27 +86,24 @@ export const StatsSection = () => {
           </div>
         </div>
 
-        {/* Main Stats Box */}
         <div className="relative z-10">
-          {/* Facts Heading */}
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 relative inline-block">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 relative inline-block">
               Facts
               <div className="absolute left-1/2 transform -translate-x-1/2 w-16 h-1 bg-[#F9A618] mt-1"></div>
             </h2>
           </div>
 
-          {/* Stats Grid */}
           <div
             ref={statsRef}
             className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8"
           >
             {counters.map((counter, index) => (
               <div key={index} className="flex flex-col items-center">
-                <div className="text-6xl md:text-7xl font-bold text-[#F9A618] mb-2">
+                <div className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#F9A618] mb-2">
                   {counter.value.toLocaleString()}
                 </div>
-                <div className="text-lg md:text-xl text-blue-500 font-medium">
+                <div className="text-lg sm:text-xl text-blue-500 font-medium">
                   {counter.label}
                 </div>
               </div>

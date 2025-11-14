@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Menu, X, ShoppingCart, ChevronDown } from "lucide-react";
 import logo from "../../assets/Images/cropped-DPLogo.webp";
+import { Link } from "react-router-dom";
 
 export const NavBar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -31,27 +32,32 @@ export const NavBar = () => {
   return (
     <nav className="bg-white shadow-sm top-0 z-50">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex justify-between items-center h-20 ">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <img src={logo} alt="Logo" className="w-50 h-13 object-cover" />
-          </div>
+        <div className="flex justify-between items-center h-20">
+          <Link to="/">
+            <div className="flex items-center gap-2">
+              <img src={logo} alt="Logo" className="w-50 h-13 object-cover" />
+            </div>
+          </Link>
 
-          {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
             {menuItems.map((item, idx) => (
               <div key={idx} className="relative group">
+                {/* IF DROPDOWN */}
                 {item.dropdown ? (
                   <>
-                    <button className="text-gray-700 hover:text-blue-500 font-medium flex items-center gap-1">
-                      {item.label} <ChevronDown size={16} />
-                    </button>
+                    <a
+                      href={item.link}
+                      className="text-gray-700 hover:text-blue-500 font-medium flex items-center gap-1"
+                    >
+                      {item.label}
+                      <ChevronDown size={16} />
+                    </a>
+
                     {/* Submenu */}
                     <div
                       className="absolute left-0 top-full mt-2 w-52 bg-white shadow-lg rounded-md
-             opacity-0 group-hover:opacity-100 invisible group-hover:visible
-             transition-all duration-300 z-50 group-hover:translate-y-1"
-                      onMouseEnter={(e) => e.stopPropagation()} // ensures hover state stays active
+                      opacity-0 group-hover:opacity-100 invisible group-hover:visible
+                      transition-all duration-300 z-50 group-hover:translate-y-1"
                     >
                       {item.submenu.map((subItem, subIdx) => (
                         <a
@@ -75,16 +81,16 @@ export const NavBar = () => {
               </div>
             ))}
 
-            {/* Shopping Cart */}
             <button className="relative">
-              <ShoppingCart className="text-gray-700" size={22} />
+              <Link to="/cart">
+                <ShoppingCart className="text-gray-700" size={22} />
+              </Link>
               <span className="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                 {cartCount}
               </span>
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             className="md:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -93,7 +99,6 @@ export const NavBar = () => {
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="md:hidden py-4 border-t">
             {menuItems.map((item, idx) => (
@@ -104,7 +109,7 @@ export const NavBar = () => {
                 >
                   {item.label}
                 </a>
-                {/* Mobile Submenu */}
+
                 {item.dropdown && (
                   <div className="pl-4 mt-1">
                     {item.submenu.map((subItem, subIdx) => (

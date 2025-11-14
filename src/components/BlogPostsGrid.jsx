@@ -45,7 +45,6 @@ export const BlogPostsGrid = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-3xl font-bold text-gray-900 mb-2">
             Recent Posts
@@ -53,14 +52,12 @@ export const BlogPostsGrid = () => {
           <div className="w-20 h-1 bg-[#4292CF] mx-auto"></div>
         </div>
 
-        {/* Posts Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {posts.map((post) => (
             <div
               key={post.id}
               className="bg-white shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
             >
-              {/* Image Container */}
               <div className="relative h-48 overflow-hidden">
                 <img
                   src={post.image}
@@ -74,9 +71,7 @@ export const BlogPostsGrid = () => {
                 )}
               </div>
 
-              {/* Content */}
               <div className="p-5">
-                {/* Author and Date */}
                 <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                   <div className="flex items-center gap-1">
                     <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
@@ -90,12 +85,10 @@ export const BlogPostsGrid = () => {
                   </div>
                 </div>
 
-                {/* Title */}
                 <h3 className="text-lg font-semibold text-gray-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
                   {post.title}
                 </h3>
 
-                {/* Read More */}
                 <button className="text-blue-600 font-medium text-sm hover:text-blue-700 transition-colors">
                   Read More
                 </button>
@@ -104,10 +97,9 @@ export const BlogPostsGrid = () => {
           ))}
         </div>
 
-        {/* More Button */}
         <div className="text-center mt-10">
           <a
-            href="/services"
+            href="/blogs"
             className="group text-[#ffa200] font-semibold text-lg transition hover:text-[#5fabe5] inline-block"
           >
             {"More>>".split("").map((char, index) => (

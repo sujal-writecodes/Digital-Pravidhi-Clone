@@ -68,11 +68,9 @@ export const TestimonialSlider = () => {
       className="relative bg-cover bg-center bg-fixed py-12 md:py-16 -mt-40"
       style={{ backgroundImage: `url(${aboutbg})` }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-white/93"></div>
 
       <div className="max-w-6xl mx-auto relative px-4">
-        {/* Heading */}
         <div className="text-center mb-10 relative z-10">
           <h2 className="text-3xl md:text-3xl font-bold text-gray-800 relative inline-block">
             Testimonials
@@ -80,9 +78,7 @@ export const TestimonialSlider = () => {
           </h2>
         </div>
 
-        {/* Testimonial Card */}
         <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-          {/* Left: Avatar + Info */}
           <div className="flex flex-col items-center md:w-1/3 space-y-3">
             <img
               src={currentTestimonial.image}
@@ -109,7 +105,6 @@ export const TestimonialSlider = () => {
             </div>
           </div>
 
-          {/* Right: Testimonial Text */}
           <div className="md:w-2/3 relative">
             <Quote className="text-blue-200 absolute -top-4 -left-2 w-8 h-8" />
             <p className="text-gray-700 text-base leading-relaxed italic relative z-10 pl-6">
@@ -118,7 +113,6 @@ export const TestimonialSlider = () => {
           </div>
         </div>
 
-        {/* Navigation */}
         <div className="flex justify-between items-center mt-8 pt-4">
           <button
             onClick={prevSlide}
@@ -127,7 +121,6 @@ export const TestimonialSlider = () => {
             <ChevronLeft className="w-5 h-5" />
           </button>
 
-          {/* Dots */}
           <div className="flex gap-2">
             {testimonials.map((_, index) => (
               <button
@@ -151,7 +144,6 @@ export const TestimonialSlider = () => {
         </div>
       </div>
 
-      {/* Counter */}
       <div className="text-center mt-4 text-gray-600 text-sm font-medium relative z-10">
         {currentIndex + 1} / {testimonials.length}
       </div>

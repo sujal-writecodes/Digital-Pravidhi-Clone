@@ -51,10 +51,8 @@ export const ServicesSection = () => {
       className="relative bg-cover bg-center bg-fixed"
       style={{ backgroundImage: `url(${servicesbg})` }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-black/50"></div>
 
-      {/* ===== Top Boxes ===== */}
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 text-center text-white">
         <div className="flex flex-col items-center justify-center p-8 bg-black">
           <BarChart3 className="text-blue-400 mb-2" size={28} />
@@ -84,7 +82,6 @@ export const ServicesSection = () => {
         </div>
       </div>
 
-      {/* ===== Services Grid ===== */}
       <div className="relative z-10 py-16 px-6 md:px-20 bg-white/90">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
@@ -93,15 +90,17 @@ export const ServicesSection = () => {
           <div className="mt-2 w-16 h-1 bg-[#4292CF] mx-auto"></div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 w-[62%] mx-auto">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 px-4 sm:px-6 md:px-10">
           {services.map((service, idx) => (
             <div
               key={idx}
-              className="border border-[#4292CF] aspect-square w-56 sm:w-60 md:w-74 flex flex-col justify-center items-center text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300 mx-auto p-5 hover:bg-white/60"
+              className="border border-[#4292CF] flex flex-col justify-center items-center text-center p-6 sm:p-8 rounded-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 hover:bg-white/60"
             >
               {service.icon}
-              <h3 className="font-semibold text-lg mb-2">{service.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <h3 className="font-semibold text-lg sm:text-xl mb-2">
+                {service.title}
+              </h3>
+              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
                 {service.desc}
               </p>
             </div>

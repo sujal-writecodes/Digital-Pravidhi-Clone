@@ -21,9 +21,9 @@ export const Footer = () => {
   const quickLinks = ["Home", "About Us", "FAQ", "Blogs", "Contact Us"];
 
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Youtube, href: "#", label: "YouTube" },
+    { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+    { icon: Youtube, href: "https://yout.com", label: "YouTube" },
   ];
 
   return (
@@ -58,7 +58,6 @@ export const Footer = () => {
               </div>
             </div>
 
-            {/* Services Section */}
             <div>
               <h3 className="text-lg font-semibold mb-5 pl-3 relative before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-5 before:bg-[#4292CF] border-b border-white pb-2">
                 Services
@@ -80,7 +79,6 @@ export const Footer = () => {
               </ul>
             </div>
 
-            {/* Quick Links Section */}
             <div>
               <h3 className="text-lg font-semibold mb-5 pl-3 relative before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-5 before:bg-[#4292CF] border-b border-white pb-2">
                 Quick Links
@@ -102,7 +100,6 @@ export const Footer = () => {
               </ul>
             </div>
 
-            {/* Contact Info Section */}
             <div>
               <h3 className="text-lg font-semibold mb-5 pl-3 relative before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-5 before:bg-[#4292CF]">
                 Contact Info
@@ -156,7 +153,6 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Copyright Section */}
         <div className="bg-neutral-900 py-4">
           <div className="max-w-7xl mx-auto px-6 text-center">
             <p className="text-white text-sm">
@@ -165,7 +161,6 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Scroll to Top Button */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="fixed bottom-6 right-6 w-12 h-12 bg-cyan-400 text-white rounded flex items-center justify-center hover:bg-cyan-500 transition-colors shadow-lg"
